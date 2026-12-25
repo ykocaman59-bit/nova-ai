@@ -31,9 +31,9 @@ footer{text-align:center;color:#62718a;font-size:11px;padding:14px 0 18px}
 <section class="welcome" id="welcome"><div class="orb"></div><h2><span class="grad">NOVA AI</span>'ya hoş geldin</h2><p class="muted">Kişisel yapay zekâ asistanın.</p></section>
 <div id="statusbar"></div>
 <section style="background:#0d1421;border:1px solid #293951;border-radius:14px;padding:12px;margin:0 0 14px;display:flex;gap:8px;flex-wrap:wrap">
-<select id="engine" style="max-width:100%;flex:1"><option value="local">Cihazda · sınırsız, kotasız</option><option value="cloud">Bulut · daha akıllı, limitli</option></select>
-<select id="model" style="max-width:100%;flex:1"><option value="Qwen2.5-0.5B-Instruct">Hafif model (telefon)</option><option value="Qwen2.5-1.5B-Instruct">Güçlü model (bilgisayar)</option></select>
-<button id="load" type="button">Modeli indir / başlat</button><button id="newChat" type="button">Yeni sohbet</button>
+<select id="engine" style="max-width:100%;flex:1"><option value="cloud">Bulut · akıllı (önerilen)</option><option value="local">Cihazda · basit, zayıf Türkçe</option></select>
+<select id="model" hidden style="max-width:100%;flex:1"><option value="Qwen2.5-0.5B-Instruct">Hafif model (telefon)</option><option value="Qwen2.5-1.5B-Instruct">Güçlü model (bilgisayar)</option></select>
+<button id="load" hidden type="button">Modeli indir / başlat</button><button id="newChat" type="button">Yeni sohbet</button>
 </section>
 <div class="modebar" role="group" aria-label="Yapay zekâ modu"><button type="button" id="chatMode" class="active">✦ Sohbet modu</button><button type="button" id="codeMode">⌘ Kodlama modu</button></div>
 <p id="modeDescription">Benimle sohbet et, soru sor veya bir konuda yardım iste.</p>
@@ -217,6 +217,6 @@ $('#engine').addEventListener('change',()=>{const l=$('#engine').value==='local'
 $('#send').addEventListener('click',send);
 $('#prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
 document.querySelectorAll('.suggestion').forEach(b=>b.addEventListener('click',()=>{$('#prompt').value=b.dataset.prompt;send()}));
-status('Başlamak için "Modeli indir / başlat" düğmesine bas.');
+status('NOVA AI hazır. İlk mesajda Puter girişi istenebilir.');
 setLang();
 </script></body></html>
