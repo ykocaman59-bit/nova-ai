@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070a11"><title>NOVA AI</title>
+<style>
+:root{--bg:#070a11;--panel:#0d1421;--line:#26364e;--text:#edf4ff;--muted:#91a0b8;--cyan:#36e4ff;--violet:#a78bfa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#15264a 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.55 system-ui,sans-serif;min-height:100vh}
+.app{max-width:960px;margin:auto;min-height:100vh;display:flex;flex-direction:column;padding:0 16px}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#143d5b,#34245d);border:1px solid #3b91b4;display:grid;place-items:center;color:var(--cyan);font-weight:900;font-size:20px;box-shadow:0 0 24px #36e4ff30}
+h1{font-size:17px;letter-spacing:2px;margin:0}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
+select,button{font:inherit;color:var(--text);background:#111a2b;border:1px solid var(--line);border-radius:11px;padding:9px 12px}button{cursor:pointer}button:hover{border-color:var(--cyan)}select{max-width:135px}
+.header-controls{display:flex;align-items:center;gap:8px}.modebar{display:flex;gap:7px;margin:0 0 14px}.modebar button{flex:1;padding:10px;background:#0c1422;color:var(--muted)}.modebar button.active{color:var(--cyan);border-color:#36e4ff;background:#102438;box-shadow:0 0 18px #36e4ff16}
+#modeDescription{font-size:12px;color:var(--muted);margin:-5px 0 13px;text-align:center}
+.bubble.code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap}
+main{flex:1;display:flex;flex-direction:column;width:100%;max-width:790px;margin:0 auto;padding:28px 0 18px}
+.welcome{text-align:center;margin:auto auto 25px}.orb{width:70px;height:70px;border-radius:50%;margin:0 auto 16px;background:radial-gradient(circle at 35% 30%,#b7f7ff,#38bdf8 25%,#5145b9 65%,#111827 72%);box-shadow:0 0 35px #36e4ff45;position:relative}.orb:after{content:"";position:absolute;inset:-8px;border:1px solid #36e4ff55;border-radius:50%}
+h2{font-size:clamp(26px,5vw,36px);margin:0 0 7px}.grad{background:linear-gradient(90deg,var(--cyan),var(--violet));background-clip:text;color:transparent}.muted{color:var(--muted)}
+#statusbar{font-size:12px;color:var(--muted);text-align:center;padding:9px;border:1px solid var(--line);border-radius:12px;background:#0b1220;margin-bottom:14px}
+#chat{display:flex;flex-direction:column;gap:14px;margin-bottom:16px}.msg{display:flex;gap:9px;align-items:flex-start}.avatar{width:30px;height:30px;flex:0 0 30px;border-radius:10px;display:grid;place-items:center;background:#12283b;color:var(--cyan);font-weight:800}.msg.user{flex-direction:row-reverse}.msg.user .avatar{background:#292044;color:#c4b5fd}.bubble{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--line);padding:12px 14px;border-radius:4px 15px 15px 15px;max-width:calc(100% - 40px)}.msg.user .bubble{background:#17152a;border-color:#39305d;border-radius:15px 4px 15px 15px}
+.composer{background:#0d1421;border:1px solid #293951;border-radius:17px;padding:10px;box-shadow:0 10px 40px #0005}.composer textarea{display:block;width:100%;resize:vertical;min-height:58px;max-height:180px;border:0;outline:0;background:transparent;color:var(--text);font:inherit;padding:7px}.bottom{display:flex;justify-content:space-between;align-items:center;padding:4px 3px 0;gap:8px}.hint{font-size:11px;color:var(--muted)}.send{background:linear-gradient(110deg,#0e7490,#6250bd);border:0;font-weight:700;padding:9px 17px}.send:disabled{opacity:.45;cursor:not-allowed}
+.suggestions{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:16px}.suggestion{text-align:left;background:#0c1422;border:1px solid var(--line);padding:12px;border-radius:13px;color:#cbd8eb}.suggestion b{display:block;color:var(--cyan);font-size:12px}
+footer{text-align:center;color:#62718a;font-size:11px;padding:14px 0 18px}
+@media(max-width:560px){.app{padding:0 12px}header{height:65px}.brand h1{font-size:15px}.brand small{font-size:8px}.header-controls{gap:5px}select{max-width:105px;font-size:12px;padding:8px 6px}.header-controls select:first-child{max-width:95px}.suggestions{grid-template-columns:1fr}.welcome{margin-top:30px}.hint{max-width:62%;line-height:1.3}}
+</style></head>
+<body><div class="app">
+<header><div class="brand"><div class="logo">N</div><div><h1>NOVA AI</h1><small>YOUR MULTILINGUAL AI ASSISTANT</small></div></div>
+<div class="header-controls"><select id="mode" aria-label="Çalışma modu"><option value="chat">Sohbet</option><option value="code">Kodlama</option></select><select id="language" aria-label="Dil"><option value="tr">Türkçe</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="ar">العربية</option></select></div></header>
+<main>
+<section class="welcome" id="welcome"><div class="orb"></div><h2><span class="grad">NOVA AI</span>'ya hoş geldin</h2><p class="muted">Kişisel yapay zekâ asistanın.</p></section>
+<div id="statusbar"></div>
+<section style="background:#0d1421;border:1px solid #293951;border-radius:14px;padding:12px;margin:0 0 14px;display:flex;gap:8px;flex-wrap:wrap">
+<select id="engine" style="max-width:100%;flex:1"><option value="local">Cihazda · sınırsız, kotasız</option><option value="cloud">Bulut · daha akıllı, limitli</option></select>
+<select id="model" style="max-width:100%;flex:1"><option value="Qwen2.5-0.5B-Instruct">Hafif model (telefon)</option><option value="Qwen2.5-1.5B-Instruct">Güçlü model (bilgisayar)</option></select>
+<button id="load" type="button">Modeli indir / başlat</button><button id="newChat" type="button">Yeni sohbet</button>
+</section>
+<div class="modebar" role="group" aria-label="Yapay zekâ modu"><button type="button" id="chatMode" class="active">✦ Sohbet modu</button><button type="button" id="codeMode">⌘ Kodlama modu</button></div>
+<p id="modeDescription">Benimle sohbet et, soru sor veya bir konuda yardım iste.</p>
+<section id="chat" aria-live="polite"></section>
+<section class="suggestions" id="suggestions">
+<button class="suggestion" data-prompt="Bana İngilizce öğrenmek için 30 günlük bir plan hazırla."><b>✦ Öğren</b>30 günlük dil planı hazırla</button>
+<button class="suggestion" data-prompt="Yaratıcı bir mobil uygulama fikri öner ve açıkla."><b>✧ Üret</b>Yeni fikirler bul</button>
+<button class="suggestion" data-prompt="Yapay zekânın nasıl çalıştığını basitçe açıkla."><b>⌘ Keşfet</b>Bir konuyu öğren</button>
+<button class="suggestion" data-prompt="Python öğrenmeye sıfırdan başlamak için yol haritası hazırla."><b>◈ Kodla</b>Kodlama yolculuğuna başla</button>
+</section>
+<p id="quota" class="hint" style="text-align:center"></p>
+<section id="paywall" hidden style="border:1px solid #a78bfa;border-radius:14px;padding:12px;margin-bottom:12px">
+<b>Ücretsiz hakkın doldu</b>
+<p id="wait"></p>
+<p><b>Aylık paket:</b> uygulama içinde mesaj, görsel ve video limiti yok.</p>
+<p><b>Önemli:</b> Görsel, video ve bulut mesajları Puter ile üretilir. Puter'daki ücretsiz hakkın biterse Puter ayrıca ücret ister; bu ücret pakete dahil değildir. Yalnızca "Cihazda" sohbet ek ücretsiz ve sınırsızdır.</p>
+<button type="button" id="buy">Aylık paketi satın al</button></section>
+<div style="display:flex;gap:8px;margin-bottom:8px"><button type="button" id="img">🖼 Görsel üret</button><button type="button" id="vid">🎬 Video üret</button></div>
+<section class="composer"><textarea id="prompt" rows="2" placeholder="NOVA AI'ya bir şey sor..."></textarea><div class="bottom"><span class="hint" id="hint">Anahtar gerekmez.</span><button class="send" id="send">Gönder ↗</button></div></section>
+</main><footer>NOVA AI · API anahtarı gerektirmez</footer></div>
+<script src="https://js.puter.com/v2/"></script>
+<script>
+const $ = s => document.querySelector(s);
+const API_MODEL = 'gemini-2.5-flash';
+const API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
+let busy = false;
+let conversation = [];
+let currentMode = 'chat';
+const MAX_HISTORY_MESSAGES = 8;
+const MAX_INPUT_CHARS = 6000;
+const dict = {
+ tr:{welcome:"'ya hoş geldin",sub:"Kişisel yapay zekâ asistanın.",placeholder:"NOVA AI'ya bir şey sor...",send:"Gönder ↗",hint:"Anahtar gerekmez.",chatMode:"✦ Sohbet modu",codeMode:"⌘ Kodlama modu",chatDesc:"Benimle sohbet et, soru sor veya bir konuda yardım iste.",codeDesc:"Python, HTML, CSS ve JavaScript kodu yaz, açıkla ve hataları düzelt."},
+ en:{welcome:" — welcome",sub:"Your personal AI assistant, powered over the internet.",placeholder:"Ask NOVA AI anything...",send:"Send ↗",hint:"No API key needed.",chatMode:"✦ Chat mode",codeMode:"⌘ Coding mode",chatDesc:"Chat with me, ask questions, or get help.",codeDesc:"Write, explain, and debug Python, HTML, CSS, and JavaScript."},
+ de:{welcome:" — willkommen",sub:"Dein persönlicher KI-Assistent über das Internet.",placeholder:"Frag NOVA AI etwas...",send:"Senden ↗",hint:"Kein API-Schlüssel nötig.",chatMode:"✦ Chat-Modus",codeMode:"⌘ Programmiermodus",chatDesc:"Chatte mit mir und stelle Fragen.",codeDesc:"Python-, HTML-, CSS- und JavaScript-Code schreiben und korrigieren."},
+ fr:{welcome:" — bienvenue",sub:"Votre assistant IA personnel via Internet.",placeholder:"Demandez quelque chose à NOVA AI...",send:"Envoyer ↗",hint:"Aucune clé API requise.",chatMode:"✦ Discussion",codeMode:"⌘ Programmation",chatDesc:"Discutez avec moi et posez vos questions.",codeDesc:"Écrire et corriger du Python, HTML, CSS et JavaScript."},
+ es:{welcome:" — te damos la bienvenida",sub:"Tu asistente personal de IA a través de Internet.",placeholder:"Pregunta a NOVA AI...",send:"Enviar ↗",hint:"No requiere clave API.",chatMode:"✦ Chat",codeMode:"⌘ Programación",chatDesc:"Habla conmigo y haz preguntas.",codeDesc:"Escribe y corrige código Python, HTML, CSS y JavaScript."},
+ ar:{welcome:" — أهلاً بك",sub:"مساعدك الشخصي للذكاء الاصطناعي عبر الإنترنت.",placeholder:"اسأل NOVA AI أي شيء...",send:"إرسال ↗",hint:"لا حاجة إلى مفتاح API.",chatMode:"✦ محادثة",codeMode:"⌘ برمجة",chatDesc:"تحدث معي واطرح أسئلتك.",codeDesc:"اكتب وصحح Python وHTML وCSS وJavaScript."}
+};
+function tr(){return dict[$('#language').value]||dict.tr}
+function status(s){$('#statusbar').textContent=s}
+function updateModeUI(){
+ const t=tr();
+ $('#chatMode').classList.toggle('active',currentMode==='chat');
+ $('#codeMode').classList.toggle('active',currentMode==='code');
+ $('#mode').value=currentMode;
+ $('#modeDescription').textContent=currentMode==='code'?t.codeDesc:t.chatDesc;
+ $('#prompt').placeholder=currentMode==='code'?'Örn: Python ile hesap makinesi yaz ve kodu açıkla...':t.placeholder;
+}
+function setLang(){
+ const t=tr();
+ $('#welcome h2').innerHTML='<span class="grad">NOVA AI</span>'+t.welcome;
+ $('#welcome p').textContent=t.sub;
+ $('#send').textContent=t.send;
+ $('#hint').textContent=t.hint;
+ $('#chatMode').textContent=t.chatMode;
+ $('#codeMode').textContent=t.codeMode;
+ updateModeUI();
+ document.documentElement.dir=$('#language').value==='ar'?'rtl':'ltr';
+}
+function setMode(mode){currentMode=mode;updateModeUI()}
+function add(role,text){
+ const w=document.createElement('div');w.className='msg '+role;
+ const a=document.createElement('div');a.className='avatar';a.textContent=role==='user'?'S':'N';
+ const b=document.createElement('div');b.className='bubble';b.textContent=text;
+ w.append(a,b);$('#chat').append(w);$('#welcome').style.display='none';$('#suggestions').style.display='none';
+ w.scrollIntoView({behavior:'smooth',block:'end'});return b;
+}
+function systemPrompt(){
+ const lang=$('#language').value;
+ const langName={tr:'Türkçe',en:'English',de:'Deutsch',fr:'Français',es:'Español',ar:'العربية'}[lang]||'Türkçe';
+ if(currentMode==='code') return `Sen NOVA AI adlı programlama asistanısın. ${langName} dilinde yanıt ver. Python, HTML, CSS ve JavaScript kodlarını yaz, açıkla ve hata ayıkla. Kod istenince çalıştırılabilir, eksiksiz örnek ver. Hata ayıklarken nedeni ve düzeltilmiş kodu açıkla. Kodları gerçekten çalıştırmadığını iddia etme; çalıştırmadıysan belirt. Soruyu doğrudan yanıtla.`;
+ return `Sen NOVA AI adlı yardımsever, doğal ve bilgili bir yapay zekâ asistanısın. ${langName} dilinde yanıt ver. Soruları açık ve doğru yanıtla, gerektiğinde adım adım açıkla. Bilmediğin bilgileri uydurma.`;
+}
+let local=null,localId='',loading=false;
+async function loadModel(){
+ if(loading)return;
+ const name=$('#model').value;
+ if(local&&localId===name)return;
+ const gpu=navigator.gpu&&await navigator.gpu.requestAdapter();
+ if(!gpu)throw new Error('Bu cihaz/tarayıcı cihazda çalıştırmayı (WebGPU) desteklemiyor. Güncel Chrome dene veya "Bulut" seçeneğine geç.');
+ loading=true;$('#load').disabled=true;
+ try{
+  status('Model hazırlanıyor… İlk seferde indirme uzun sürebilir.');
+  const lib=await import('https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.79/+esm');
+  if(local){await local.unload();local=null}
+  const id=name+(gpu.features.has('shader-f16')?'-q4f16_1-MLC':'-q4f32_1-MLC');
+  local=await lib.CreateMLCEngine(id,{initProgressCallback:p=>status('Model: %'+Math.round(p.progress*100))});
+  localId=name;status('Model hazır. Kota yok.');
+ }finally{loading=false;$('#load').disabled=false}
+}
+async function ask(text,out){
+ const messages=[{role:'system',content:systemPrompt()},...conversation.slice(-MAX_HISTORY_MESSAGES),{role:'user',content:text}];
+ let answer='';
+ const show=t=>{if(t){answer+=t;out.textContent=answer}};
+ if($('#engine').value==='local'){
+  await loadModel();
+  if(!local)throw new Error('Model hâlâ yükleniyor, biraz bekle.');
+  const stream=await local.chat.completions.create({messages,stream:true,max_tokens:1024,temperature:0.6});
+  for await(const c of stream)show(c.choices[0]?.delta?.content);
+ }else{
+  if(!window.puter)throw new Error('Bulut servisi yüklenemedi. İnternetini kontrol edip sayfayı yenile.');
+  const stream=await puter.ai.chat(messages,{stream:true});
+  for await(const c of stream)show(c?.text);
+ }
+ if(!answer)throw new Error('Boş yanıt geldi, tekrar dene.');
+ return answer;
+}
+const LIMIT={m:30,i:10,v:5},WINDOW=3*60*60*1000;
+let premium=false;
+function usage(){
+ let u;try{u=JSON.parse(localStorage.getItem('nova_usage'))}catch(e){}
+ if(!u||Date.now()-u.start>=WINDOW||u.start>Date.now())u={start:Date.now(),m:0,i:0,v:0};
+ return u;
+}
+function save(u){try{localStorage.setItem('nova_usage',JSON.stringify(u))}catch(e){}}
+function showQuota(){
+ const u=usage();
+ $('#quota').textContent=premium?'Aylık paket etkin':`Kalan: ${LIMIT.m-u.m} mesaj · ${LIMIT.i-u.i} görsel · ${LIMIT.v-u.v} video (3 saatte yenilenir)`;
+}
+function allowed(k){
+ const u=usage();
+ if(premium||u[k]<LIMIT[k]){$('#paywall').hidden=true;return true}
+ $('#wait').textContent=`Yaklaşık ${Math.ceil((u.start+WINDOW-Date.now())/60000)} dakika sonra yenilenir.`;
+ $('#paywall').hidden=false;$('#paywall').scrollIntoView({block:'center'});return false;
+}
+function spend(k){const u=usage();u[k]++;save(u);showQuota()}
+async function retry(fn){try{return await fn()}catch(e){await new Promise(r=>setTimeout(r,1500));return fn()}}
+async function media(kind){
+ const value=$('#prompt').value.trim();
+ if(busy)return;
+ if(!value){status('Önce ne istediğini yaz.');return}
+ if(!allowed(kind))return;
+ if(!window.puter){status('Bulut servisi yüklenemedi, sayfayı yenile.');return}
+ busy=true;add('user',value);const out=add('assistant','Hazırlanıyor… video birkaç dakika sürebilir.');
+ try{
+  const el=await(kind==='i'?puter.ai.txt2img(value):puter.ai.txt2vid(value));
+  el.style.maxWidth='100%';if(kind==='v')el.controls=true;
+  out.replaceChildren(el);$('#prompt').value='';spend(kind);
+ }catch(e){out.textContent='Üretilemedi, hakkın düşmedi. Puter hakkın yetmiyor veya giriş iptal edilmiş olabilir.'}
+ finally{busy=false}
+}
+async function initBilling(){
+ try{premium=!!(window.NovaBilling&&await NovaBilling.isPremium())}catch(e){premium=false}
+ showQuota();
+}
+async function send(){
+ const value=$('#prompt').value.trim();
+ if(!value||busy)return;
+ if(loading){status('Model yükleniyor, biraz bekle.');return}
+ if(!allowed('m'))return;
+ $('#prompt').value='';add('user',value);
+ busy=true;$('#send').disabled=true;
+ const reply=add('assistant','…');
+ if(currentMode==='code')reply.classList.add('code');
+ try{
+  const clipped=value.slice(0,MAX_INPUT_CHARS);
+  const answer=await retry(()=>ask(clipped,reply));
+  spend('m');
+  conversation.push({role:'user',content:clipped},{role:'assistant',content:answer});
+  conversation=conversation.slice(-MAX_HISTORY_MESSAGES);
+  status('NOVA AI hazır.');
+ }catch(e){
+  reply.textContent='Hata: '+(e?.message||e?.error?.message||'Bulut limiti dolmuş veya giriş iptal edilmiş olabilir.');
+  status('İşlem tamamlanamadı.');
+ }finally{busy=false;$('#send').disabled=false}
+}
+$('#img').addEventListener('click',()=>media('i'));
+$('#vid').addEventListener('click',()=>media('v'));
+$('#buy').addEventListener('click',async()=>{
+ if(!window.NovaBilling){status('Ödeme henüz bağlanmadı. Android sürümünde Google Play ile açılacak.');return}
+ try{await NovaBilling.buy();await initBilling();if(premium)$('#paywall').hidden=true}catch(e){status('Satın alma tamamlanmadı.')}
+});
+initBilling();
+$('#chatMode').addEventListener('click',()=>setMode('chat'));
+$('#codeMode').addEventListener('click',()=>setMode('code'));
+$('#mode').addEventListener('change',e=>setMode(e.target.value));
+$('#language').addEventListener('change',setLang);
+$('#load').addEventListener('click',()=>loadModel().catch(e=>status(e.message)));
+$('#newChat').addEventListener('click',()=>{if(!busy)location.reload()});
+$('#engine').addEventListener('change',()=>{const l=$('#engine').value==='local';$('#model').hidden=$('#load').hidden=!l;status(l?'Cihazda: kota yok, cevap kalitesi modele ve cihaza bağlı.':'Bulut: anahtar gerekmez; ilk kullanımda Puter girişi ister, her kullanıcının aylık ücretsiz hakkı sınırlıdır.')});
+$('#send').addEventListener('click',send);
+$('#prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+document.querySelectorAll('.suggestion').forEach(b=>b.addEventListener('click',()=>{$('#prompt').value=b.dataset.prompt;send()}));
+status('Başlamak için "Modeli indir / başlat" düğmesine bas.');
+setLang();
+</script></body></html>
